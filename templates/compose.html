@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="flash">{% if live %}<b>LIVE mode:</b> emails will really be sent.{% else %}<b>Dry run:</b> nothing is sent. Set SEND_LIVE=true in .env when ready.{% endif %}</div>
+<div class="card"><b>{{buyers|length}} selected.</b> Only valid, not-yet-emailed, contactable addresses are used.
+<ul>{% for b in buyers %}<li>{{b.company}} — {{b.email or 'no email'}} ({{b.email_status}})</li>{% endfor %}</ul></div>
+<div class="card"><form method="post" enctype="multipart/form-data"><input type="hidden" name="token" value="{{session.token}}">
+<p>Subject<br><input name="subject" style="width:100%" required value="Handcrafted singing bowls from India"></p>
+<p>Message ({name} and {company} are filled in)<br><textarea name="body" rows="10" required>Hello {name},
+
+We export handcrafted singing bowls from India and think they could suit {company}. Our product presentation is attached.
+
+Would you like a price list or details of a sample order?
+
+Thank you,</textarea></p>
+<p>Product presentation (PDF) {% if has_pdf %}<span class="tag valid">one already uploaded</span>{% endif %}<br><input type="file" name="pdf" accept=".pdf"></p>
+<button {{'disabled' if not buyers}}>{{'Send emails' if live else 'Run preview'}}</button></form></div>
+{% endblock %}

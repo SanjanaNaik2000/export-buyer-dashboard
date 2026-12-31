@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h3>Automatic search, one city at a time</h3><form class="row" method="post"><input type="hidden" name="token" value="{{session.token}}">
+<input name="city" value="Houston" required><input name="state" value="Texas"><input name="country" value="United States" required><button>Search shops and studios</button></form>
+<small>Data © OpenStreetMap contributors. Coverage varies, so also use the manual searches below.</small></div>
+<div class="card"><h3>Manual research links</h3><form class="row"><input name="kw" value="{{kw}}"><input name="place" value="{{place}}"><button>Update links</button></form>
+<div class="row">{% for n,u in links %}<a class="btn" href="{{u}}" target="_blank" rel="noopener">{{n}}</a>{% endfor %}</div></div>
+<div class="card"><h3>Add a lead</h3><form method="post" action="/add" class="row"><input type="hidden" name="token" value="{{session.token}}">
+{% for f in ['company','contact_name','email','phone','website','city','state','country','source'] %}<input name="{{f}}" placeholder="{{f.replace('_',' ')}}" {{'required' if f=='company'}}>{% endfor %}<button>Add</button></form></div>
+<div class="card"><h3>Upload a lead file (CSV)</h3><form method="post" action="/upload" enctype="multipart/form-data" class="row"><input type="hidden" name="token" value="{{session.token}}">
+<input type="file" name="file" accept=".csv" required><button>Import</button></form><small>Columns: company, contact_name, email, phone, website, city, state, country, source</small></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export Buyer Dashboard</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f6f4ef;color:#1f2a2e}
+header{background:#12383f;color:#fff;padding:14px 24px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+header b{margin-right:auto;font-size:17px}header a{color:#f2d9a0;text-decoration:none}
+main{max-width:1150px;margin:auto;padding:20px}
+.card{background:#fff;border:1px solid #e3ded2;border-radius:10px;padding:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stats .card{margin:0}
+.stats strong{display:block;font-size:28px;color:#12383f}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #c9c3b4;border-radius:6px;max-width:100%}
+textarea{width:100%}button,.btn{font:inherit;background:#12383f;color:#fff;border:0;border-radius:6px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #eee;vertical-align:top}
+.tag{padding:1px 8px;border-radius:9px;background:#eee;font-size:12px}.valid,.sent{background:#d9f0dc}.invalid,.failed{background:#f9dcd7}.unverified,.preview{background:#fbeec4}
+.flash{background:#fbeec4;padding:10px 14px;border-radius:8px;margin-bottom:12px}
+</style></head><body>
+<header><b>Singing Bowl Export Dashboard</b><a href="/">Buyers</a><a href="/discover">Find buyers</a><a href="/compose">Email</a><a href="/history">History</a></header>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main></body></html>

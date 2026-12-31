@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<div class="card scroll"><h3>Email history</h3><table><tr><th>Time (UTC)</th><th>Company</th><th>Email</th><th>Subject</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{r.sent_at}}</td><td>{{r.company}}</td><td>{{r.email}}</td><td>{{r.subject}}</td><td><span class="tag {{r.status}}">{{r.status}}</span> {{r.detail or ''}}</td></tr>
+{% else %}<tr><td colspan="5">Nothing yet.</td></tr>{% endfor %}</table></div>{% endblock %}
